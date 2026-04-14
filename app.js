@@ -11,7 +11,7 @@ async function getUsers() {
 
     try{
         loadMore.textContent = "Loading...";
-        loadMore.disable = true;
+        loadMore.disabled = true;
         const response = await fetch(`${API_URL}?limit=${limit}&skip=${skip}`);
         if (!response.ok) throw new Error("Conection Error...");
 
