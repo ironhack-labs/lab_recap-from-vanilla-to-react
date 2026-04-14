@@ -251,6 +251,7 @@ Navigate into your new project (`cd my-react-app`), install dependencies (`npm i
 Your task is to recreate the user profile viewer as a React component.
 
 1.  Delete the contents of `src/App.css` and replace them with the CSS from our `style.css` file.
+
 2.  In `src/App.jsx`, create a component named `UserList`.
 3.  Use the `useState` hook to manage an array of `users`, a `loading` boolean, and the `skip` count.
 4.  Use the `useEffect` hook to fetch the initial batch of users when the component first mounts.
