@@ -34,9 +34,6 @@ async function obtainUsers() {
             // Agregar la tarjeta del usuario al contenedor principal
             userListContainer.appendChild(userCard);
 
-        
-            // Incrementar el valor de skip para la próxima solicitud
-            skip += limit;
         });
 
     } catch (error) {
@@ -44,25 +41,21 @@ async function obtainUsers() {
 
     } finally {
         // Habilitar el botón de cargar más después de obtener los usuarios
-        if (skip < 280) { // Verificar si aún hay más usuarios para cargar (en este caso, el límite es 30)
-            loadMoreBtn.textContent = "Load More";
-            loadMoreBtn.disabled = false;
-            console.log(skip);
-        } else {
-            loadMoreBtn.textContent = "No more users to load";
-            loadMoreBtn.disabled = true;
-            console.log(skip);
-        };
+        loadMoreBtn.textContent = "Load More";
+        loadMoreBtn.disabled = false;
+        
+        // Incrementar el valor de skip para la próxima solicitud (esto se hace UNA sola vez, no dentro del loop)
+        skip += limit;
+        console.log(skip);
+    };
         
     
-    };
-
-
-
 };
+
 
 loadMoreBtn.addEventListener('click', () => {
     obtainUsers();
 });
 
 // Llamar a la función para obtener los primeros usuarios al cargar la página
+obtainUsers();
