@@ -1,7 +1,9 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 
-function App() {
+let hasLoadedInitialUsers = false;
+
+function UserList() {
   const [users, setUsers] = useState([]);
   const [skip, setSkip] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -17,31 +19,21 @@ function App() {
       );
       const data = await response.json();
 
-      // ✅ evitar duplicados
-      setUsers((prevUsers) => {
-        const allUsers = [...prevUsers, ...data.users];
-
-        const uniqueUsers = allUsers.filter(
-          (user, index, self) =>
-            index === self.findIndex((u) => u.id === user.id)
-        );
-
-        return uniqueUsers;
-      });
-
-      // ✅ actualizar paginación
+      setUsers((prevUsers) => [...prevUsers, ...data.users]);
       setSkip((prevSkip) => prevSkip + limit);
-
     } catch (error) {
       console.error("Error fetching users:", error);
-
     } finally {
       setLoading(false);
     }
   };
 
-  // ✅ primera carga
   useEffect(() => {
+    if (hasLoadedInitialUsers) {
+      return;
+    }
+
+    hasLoadedInitialUsers = true;
     fetchUsers();
   }, []);
 
@@ -55,7 +47,7 @@ function App() {
         <div id="user-list-container">
           {users.map((user) => (
             <div key={user.id} className="user-card">
-              <img src={user.image} alt={user.firstName} />
+              <img src={user.image} alt={`${user.firstName} ${user.lastName}`} />
               <p>
                 {user.firstName} {user.lastName}
               </p>
@@ -71,4 +63,6 @@ function App() {
   );
 }
 
-export default App;
+export default function App() {
+  return <UserList />;
+}
